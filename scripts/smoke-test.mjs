@@ -209,11 +209,13 @@ if (exists("scripts/publish-check.mjs")) {
 try {
   const tests = fs.readdirSync(path.join(skillRoot, "scripts")).filter(name => name.endsWith(".test.mjs")).sort().map(name => `scripts/${name}`);
   execFileSync(process.execPath, ["--test", ...tests], {
-    cwd: skillRoot, stdio: "pipe", timeout: 30000,
+    // Windows runners are several times slower here; a tight limit reports a timeout as a test failure.
+    cwd: skillRoot, stdio: "pipe", timeout: 120000,
   });
   pass("README and review-decision regression tests");
 } catch (error) {
-  fail("README and review-decision regression tests", `${error.stdout ?? ""}${error.stderr ?? ""}`.slice(-1600));
+  const reason = error.code === "ETIMEDOUT" ? "Test run exceeded the time limit.\n" : "";
+  fail("README and review-decision regression tests", reason + `${error.stdout ?? ""}${error.stderr ?? ""}`.slice(-1600));
 }
 
 const summary = {
