@@ -39,6 +39,11 @@ if (!["agent", "developer"].includes(readmeAudience)) {
   results.push({ level: "FAIL", title: "Invalid README audience", detail: "Use --readme-audience=agent or --readme-audience=developer." });
 }
 
+const installationSource = args.find(arg => arg.startsWith("--installation-source="))?.split("=")[1] ?? "repository";
+if (!["repository", "attached-package"].includes(installationSource)) {
+  results.push({ level: "FAIL", title: "Invalid README installation source", detail: "Use --installation-source=repository or --installation-source=attached-package." });
+}
+
 // generic: ordinary app/CLI/library. Skips Skill layout and the README framework; safety, rights and identity scans still run.
 const profile = args.find(arg => arg.startsWith("--profile="))?.split("=")[1] ?? "skill";
 if (!["skill", "generic"].includes(profile)) {
@@ -281,7 +286,7 @@ for (const rel of ["README.md", "README.zh.md"]) {
     if (pattern.test(content)) add("FAIL", `README contains ${label}`, `${rel}: rewrite as product-facing install/result copy.`);
   }
 
-  const document = inspectReadme(content, root, rel, { audience: readmeAudience, legacy: allowLegacyReadme });
+  const document = inspectReadme(content, root, rel, { audience: readmeAudience, legacy: allowLegacyReadme, installationSource });
   readmeChecks[rel] = document;
   for (const finding of document.findings) add(finding.level, finding.title, finding.detail);
   if (allowLegacyReadme) add("WARNING", "README preserved by explicit pass-through", `${rel}: structural/format departures are warnings; this does not certify the current framework or waive broken links, placeholders, visuals or safety gates.`);
@@ -685,6 +690,7 @@ const report = {
     status,
     readiness: fail.length ? "blocked" : "review_required",
     readmeAudience,
+    installationSource,
     profile,
     failed: fail.length,
     warnings: warning.length,

@@ -26,6 +26,12 @@ node /path/to/publisher/scripts/publish-check.mjs --profile=generic --visibility
 
 `--allow-legacy-readme` is for an explicitly authorized pass-through. It reports structural and format departures as warnings without claiming the new framework is satisfied. Broken local links, unresolved ordinary-user scaffolding, retained writer guidance, broken or missing visual evidence and safety failures are not waived. Developer code examples with template-like syntax produce a warning for manual review instead of automatically classifying all such syntax as unfinished prose. `--readme-no-impact` concerns reviewed change impact only; it does not skip README checks.
 
+## 本地附件候选
+
+若本次交付确实是随说明附带的技能ZIP，而尚无已确认的公开仓库，可使用 `--installation-source=attached-package`。README须明确让读者把随附技能包交给Agent安装，不能写不存在的仓库。默认仍为repository，要求真实仓库URL。未知安装源失败；该选项不豁免十节结构、双语、图片、链接、语义或授权检查。
+
+自定义打包入口须在产生或替换包之前验证最终载荷中的README与图片；结构不合规不得产出新候选。检查报告不能把“静态通过”写成“允许发布”。
+
 ## Automated coverage
 
 - Both public languages: the default ten Markdown level-two headings, order, duplicates, extra/empty sections, and opening language links. A labelled illustration in Overview may fold Preview into Overview, leaving nine headings; this exception requires a valid local or manually reviewed external image in that section.

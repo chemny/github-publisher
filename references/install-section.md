@@ -42,6 +42,10 @@ For ordinary Skill users, rewrite default git-clone/copy flows, installation dir
 
 When explicitly requested, or when the project serves applications, CLI/library users or another non-Agent audience, use the actual supported method and minimal verification. An official plugin installation command may be appropriate for its intended audience. These adaptations preserve Installation's place before Quick Start.
 
+## Attached local packages
+
+For a local-only candidate or an actual ZIP distribution with no confirmed public repository, use the same two installation subsections and a natural request to install the attached skill package. State that the package accompanies the document. Never invent a repository URL or use the upstream repository as the installation target of a different skill. Select `--installation-source=attached-package` explicitly; repository mode remains the default for repository distributions. This changes the install-source check only, not the framework, first-use, visuals, dependency or authorization requirements.
+
 ## Completion feedback
 
 Give concise actual results: installed, loaded/discovered or ready, and any remaining requirement. A file copy alone proves neither loading nor readiness. If loading only happens after a new session, say so truthfully rather than claiming it was verified.

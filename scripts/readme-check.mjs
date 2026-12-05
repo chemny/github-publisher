@@ -7,12 +7,14 @@ export const README_SECTIONS = {
   zh: ['项目简介','效果预览','核心功能','安装','快速开始','使用示例','工作原理','目录结构','许可','关于我'],
 };
 
-export function inspectReadme(content, root, filename, { audience = 'agent', legacy = false, template = false } = {}) {
+export function inspectReadme(content, root, filename, { audience = 'agent', legacy = false, template = false, installationSource = 'repository' } = {}) {
   const cn = filename === 'README.zh.md' || filename.includes('.zh.');
+  const validSource = ['repository','attached-package'].includes(installationSource);
   const expected = README_SECTIONS[cn ? 'zh' : 'en'];
   const view = markdownView(content); const findings = [];
   const styleLevel = legacy ? 'WARNING' : 'FAIL';
   const add = (title, detail, line = 1, level = styleLevel) => findings.push({ level, title, detail: `${filename}:${line}: ${detail}` });
+  if (!validSource) add('README invalid installation source', 'Use repository or attached-package.', 1, 'FAIL');
   const sections = view.sections; const titles = sections.map(s => s.title);
   const headinglessIllustration = !titles.includes(expected[1]) && inspectReadmeVisuals(content, root, { previewOnly: true }).headinglessIllustration;
   const required = headinglessIllustration ? expected.filter((_, i) => i !== 1) : expected;
@@ -58,7 +60,9 @@ export function inspectReadme(content, root, filename, { audience = 'agent', leg
         const hasUrl = /https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/i.test(action);
         const hasIntent = /\binstall\b|安装/i.test(action);
         const manual = /\bgit\s+clone\b|\.[a-z][a-z0-9._-]*\/skills|手动安装|manual\s+install|pip(?:3)?\s+install|npm\s+install/i.test(action);
-        if (!hasUrl || !hasIntent || manual) add('README install requires rewrite', 'Give one natural Agent installation request with the public repository URL.', actionHeading.line);
+        const hasAttachment = /(?:attach(?:ed)?|supplied|provided)[\s\S]{0,100}(?:skill\s+)?(?:package|archive)|(?:随附|随本说明|附带|上传|提供的|这个|所附)[\s\S]{0,80}(?:技能包|压缩包)|(?:技能包|压缩包)[\s\S]{0,80}(?:交给|上传)/i.test(action);
+        const sourcePresent = installationSource === 'attached-package' ? hasAttachment : hasUrl;
+        if (!sourcePresent || !hasIntent || manual) add('README install requires rewrite', installationSource === 'attached-package' ? 'Give one natural Agent request to install the attached skill package.' : 'Give one natural Agent installation request with the public repository URL.', actionHeading.line);
       } else if (!markdownView(action).prose.trim() && !markdownView(action).blocks.some(b => b.text.trim())) add('README installation action is empty', 'Use the supported install command or action for this audience.', actionHeading.line);
     }
   }
@@ -75,7 +79,7 @@ export function inspectReadme(content, root, filename, { audience = 'agent', leg
   }
   const links = template ? {broken:[],external:[]} : inspectLocalLinks(content, root, filename);
   for (const link of links.broken) add('README broken local link', `${link.target || link.unresolved}: ${link.reason}`, link.line, 'FAIL');
-  return { sections: titles, expectedSections: required, visualPresentation: headinglessIllustration ? 'illustration_in_overview' : 'preview_section', findings, links, audience, mode: legacy ? 'explicit_pass_through' : 'standard',
+  return { sections: titles, expectedSections: required, visualPresentation: headinglessIllustration ? 'illustration_in_overview' : 'preview_section', findings, links, audience, installationSource, mode: legacy ? 'explicit_pass_through' : 'standard',
     scope: 'Static Markdown/document checks only. Product meaning, bilingual facts, visual type/scope and quality require manual review.' };
 }
 
