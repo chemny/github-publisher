@@ -29,7 +29,7 @@ Follow `references/authorization.md` as the single authorization authority. Insp
 
 Local commits may be prepared during authorized implementation; do not commit merely to complete a local edit request. Never push, create a repository, update remote metadata, tag remotely or publish a Release based only on a generic intention to publish. Checks and attribution receipts cannot authorize these actions. For an inspect-only check, do not write reports into the target; use chat or an authorized evidence location.
 
-Always run the relevant pre-publish checks, display the current README body and provide the final concrete summary before remote confirmation.
+Always run the relevant pre-publish checks, provide clickable links to the current README and the final concrete summary before remote confirmation.
 
 ## Release surface normalization rule
 
@@ -135,7 +135,7 @@ Optional procedures below: select only for a concrete need; return to the defaul
    - Linux compatibility is optional. Test or review it when it is easy or relevant, but do not treat missing Linux validation as a release blocker by default.
    - If a required selected platform cannot be verified, disclose the untested claim and resolve that release requirement before publication; never invent support.
    - If a selected required platform is incompatible or partial, tell the user and resolve its support claim or obtain the explicit compatibility decision before publishing.
-11. Present a final pre-publish summary after all content, including README files, has been generated and checked. Display the current README body first and obtain content confirmation under `references/authorization.md`; it may be merged with the scope confirmation, and an unchanged confirmation within the same release is not asked again.
+11. Present a final pre-publish summary after all content, including README files, has been generated and checked. Provide clickable links to the pending README, Chinese first when available, and obtain content confirmation under `references/authorization.md`; do not paste the full text or open a view unless requested. Content and scope confirmation may be combined, and unchanged confirmation within the same release is not asked again.
    - Include target repository, remote URL, branch, visibility, files to publish, README status, preview paths and approval status (or the concrete omission reason), security result, third-party/copyright review result, completeness result, dependency result, compatibility result, GitHub metadata, warnings, and remaining risks. Report the checker's readmeVisuals for both languages; never silently dismiss a missing-image warning as no UI.
    - Show the captured screenshot to the user before publishing.
    - Include applicable check results; include native acceptance/client results only when required or selected, with unresolved scope explicit. Follow `references/authorization.md`: show the exact commit list, repository, branch, candidate digest and action scope, then obtain explicit human confirmation before remote operations.
@@ -235,4 +235,4 @@ For final publishing, provide the final pre-publish summary, including exact com
 - Do not publish private or user-specific memory files.
 - Do not force push unless the user explicitly requests it and understands the impact.
 
-发布前按 `authorization.md` 实际展示本次 README 正文并取得明确确认；可与发布范围合并确认，同一次发布内容未变不重复询问。
+发布前按 `authorization.md` 提供本次 README 的可点击链接（中文优先，英文补充）并取得明确确认；默认不贴全文，用户要求时再打开或展示，可与发布范围合并确认，同一次发布内容未变不重复询问。

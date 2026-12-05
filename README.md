@@ -18,7 +18,7 @@ It is for authors who have built a Skill and want to share it, with help organiz
 | Organize a Skill repository | Identify the entry point, supporting files and dependencies; separate material to share from local drafts and caches. |
 | Write bilingual READMEs | Understand the Skill's main purpose, then explain its features, installation, usage and structure so users know where to begin. |
 | Check publication readiness | Locate missing files, broken links, image problems, sensitive information, and identity or rights questions that need review. |
-| Publish to GitHub | Show the pending README for your approval, Chinese first when available, and confirm the concrete repository, branch, commits and actions before publishing; these approvals can be combined once. Then verify the result. Requires GitHub account access. |
+| Publish to GitHub | Provide clickable links to the pending README for review, Chinese first when available, and confirm the repository, branch, commits and actions before publishing. Full text is not pasted by default; content and scope approval can be combined once. Then verify the result. Requires GitHub account access. |
 | Validate a candidate installation | Build a local candidate directory, install its files into a separate directory and run native core tasks, with content digests and logs. Client loading and conversations remain separate checks. |
 | Modify an existing Skill | Make the requested local changes and update affected descriptions; your instruction determines whether to publish. |
 | Review engineering quality | Assess structure, reuse and robustness to prioritize improvements; a score does not prove tested functionality or readable copy. |

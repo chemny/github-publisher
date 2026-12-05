@@ -62,7 +62,8 @@
         "scripts/acceptance.test.mjs",
         "scripts/review-findings.test.mjs",
         "scripts/candidate-review.test.mjs",
-        "scripts/release-boundaries.test.mjs"
+        "scripts/release-boundaries.test.mjs",
+        "scripts/readme-install-source.test.mjs"
       ],
       "timeoutMs": 60000
     }
@@ -86,7 +87,7 @@
     {
       "id": "release-review-and-confirmation",
       "required": true,
-      "instruction": "Display the current README body and obtain explicit content confirmation under references/authorization.md. Complete semantic, visual, rights and compatibility review. Show repository, branch, visibility, exact commits, candidate digest and actions; obtain explicit push confirmation. Push approval alone does not approve creating a Release."
+      "instruction": "Provide clickable links to the current README and obtain explicit content confirmation under references/authorization.md. Complete semantic, visual, rights and compatibility review. Show repository, branch, visibility, exact commits, candidate digest and actions; obtain explicit push confirmation. Push approval alone does not approve creating a Release."
     }
   ]
 }

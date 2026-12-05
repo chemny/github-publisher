@@ -48,14 +48,15 @@ test('active workflow documents do not retain unconditional no-second-confirmati
   }
 });
 
-test('release instructions require actual README display and explicit approval before publication', () => {
+test('release instructions deliver clickable README access while preserving explicit approval', () => {
   for (const rel of ['SKILL.md', 'references/pre-publish-flow.md', 'references/authorization.md', 'references/publish-checklist.md']) {
     const body = fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
-    assert.match(body, /每次发布[\s\S]*?实际展示[\s\S]*?README[\s\S]*?明确确认/, rel);
-    assert.match(body, /完整中文|完整中文版/, rel);
-    assert.match(body, /路径[／/]链接|路径／链接|路径\/链接|路径.*链接/, rel);
+    assert.match(body, /README[^\n]*可点击链接|可点击链接[^\n]*README/, rel);
+    assert.match(body, /中文/, rel);
+    assert.match(body, /明确确认/, rel);
     assert.match(body, /同一次发布[\s\S]*?不重复询问/, rel);
+    assert.doesNotMatch(body, /必须实际展示[^\n]*README 正文|只列文件路径[／/]链接[^\n]*不能替代展示/, rel);
   }
   const contract = fs.readFileSync(new URL('../references/authorization.md', import.meta.url), 'utf8');
-  assert.match(contract, /未展示或未明确确认时[\s\S]*?停止在本地准备阶段/);
+  assert.match(contract, /未提供可打开的 README 链接或未明确确认时[\s\S]*?停止在本地准备阶段/);
 });

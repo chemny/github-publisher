@@ -82,6 +82,7 @@ for (const relativePath of [
   "scripts/readme-document.test.mjs",
   "scripts/readme-check.test.mjs",
   "scripts/review-decisions.test.mjs",
+  "scripts/readme-install-source.test.mjs",
   "evals/readme-check-cases.json",
   "references/readme-visuals.md",
   "scripts/smoke-test.mjs",

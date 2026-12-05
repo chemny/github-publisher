@@ -93,9 +93,9 @@ Use [pre-publish-flow.md](pre-publish-flow.md) for the short default. This is a 
 
 ## README
 
-- [ ] 每次发布前已实际展示当前待发布版本的 README 正文并取得用户明确确认；有中文时优先完整中文版，同时提供英文版供查看。
-- [ ] 展示不是只给文件路径／链接、检查结论、截图或摘要；文档排队／打开失败／正文截断未被标为已展示全文。
-- [ ] README 内容确认可与发布范围一次合并；同一次发布内容未变不重复询问，正文、关键链接或内嵌图片变化后重新展示并确认，未跨发布复用其他版本的确认。
+- [ ] 每次发布前已提供当前待发布 README 的可点击链接并取得用户明确确认；中文优先，英文补充。
+- [ ] 本地链接采用绝对路径，远程链接对应本次候选版本；已核对文件与版本，不以裸路径或文件名代替入口。默认不贴全文、不自动打开文档视图，用户要求时再展示。
+- [ ] README 内容确认可与发布范围一次合并；同一次发布内容未变不重复询问，正文、关键链接或内嵌图片变化后更新链接并确认变化内容，未跨发布复用其他版本的确认。
 
 - [ ] Both languages follow the default ten sections and order (or fold a labelled capability illustration into Overview as allowed by the standard) in [readme-style.md](readme-style.md), or an explicitly requested pass-through exception is documented without a compliance claim.
 - [ ] Overview makes the product, target users, problem and useful outcome understandable from the first screen.
@@ -178,7 +178,7 @@ Use [pre-publish-flow.md](pre-publish-flow.md) for the short default. This is a 
 ## Final publish confirmation
 
 - [ ] All content, including README files, has been generated and checked.
-- [ ] 当前 README 已展示并得到用户明确确认；未完成时停留在本地准备阶段，未执行远程发布。
+- [ ] 当前 README 可打开的审阅链接已提供并得到用户明确确认；未完成时停留在本地准备阶段，未执行远程发布。
 - [ ] Final pre-publish summary was shown to the user.
 - [ ] Summary included target repository, remote URL, branch, visibility, file list, README status, security result, third-party/copyright review result, identity/attribution metadata review result, completeness result, dependency result, compatibility result, GitHub metadata, warnings, and remaining risks.
 - [ ] 拟公开的全部许可／协议内容与位置已明确确认；未采用默认许可，未沿用用户已撤回的许可决定或旧候选。
