@@ -22,7 +22,8 @@ export function candidateDigest(root, { reportPath } = {}) {
   };
   // Git delivery: tracked and visible untracked files, excluding ignored local artifacts.
   let inGit = false;
-  try { inGit = execFileSync('git',['rev-parse','--show-toplevel'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim() === fs.realpathSync(root); } catch {}
+  // An empty prefix means root is the work tree top; unlike --show-toplevel it needs no cross-platform path comparison.
+  try { inGit = execFileSync('git',['rev-parse','--is-inside-work-tree','--show-prefix'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim() === 'true'; } catch {}
   if (inGit) {
     for (const rel of gitFiles(root)) {
       const p = path.join(root, rel);
