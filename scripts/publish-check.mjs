@@ -11,12 +11,30 @@ import { inspectAttribution } from "./review-findings.mjs";
 import { candidateDigest, loadCandidateReview } from "./candidate-review.mjs";
 
 const args = process.argv.slice(2);
+const USAGE = `Usage: node publish-check.mjs [target-directory] [options]
+Checks the target directory (default: current directory). Relative option paths resolve against the target.
+  --json  --no-report  --report=<file>  --visibility=public|private  --base=<commit>
+  --profile=skill|generic  --readme-audience=agent|developer  --installation-source=repository|attached-package
+  --candidate-review=<file>  --readme-no-impact  --allow-legacy-readme`;
+const usageError = (message) => { console.error(`${message}\n\n${USAGE}`); process.exit(2); };
+if (args.includes("--help") || args.includes("-h")) { console.log(USAGE); process.exit(0); }
+// A silently ignored argument makes the checker report on something the caller did not ask for.
+const switches = ["--no-report", "--json", "--readme-no-impact", "--allow-readme-unchanged", "--allow-legacy-readme", "--pass-through-readme"];
+const valued = ["--report", "--visibility", "--base", "--profile", "--readme-audience", "--installation-source", "--candidate-review"];
+const targets = [];
+for (const arg of args) {
+  if (!arg.startsWith("-")) { targets.push(arg); continue; }
+  if (switches.includes(arg) || valued.some((name) => arg.startsWith(`${name}=`) && arg.length > name.length + 1)) continue;
+  usageError(valued.includes(arg.replace(/=$/, "")) ? `Option needs a value in the form ${arg.replace(/=$/, "")}=<value>.` : `Unknown option: ${arg}`);
+}
+if (targets.length > 1) usageError(`Only one target directory is accepted, got: ${targets.join(", ")}`);
 const noReport = args.includes("--no-report");
 const jsonOnly = args.includes("--json");
 const allowLegacyReadme = args.includes("--allow-legacy-readme") || args.includes("--pass-through-readme");
 const allowReadmeUnchanged = args.includes("--readme-no-impact") || args.includes("--allow-readme-unchanged");
-const reportPathArg = args.find((arg) => arg.startsWith("--report="))?.split("=")[1] ?? "publish-check-report.json";
-const root = process.cwd();
+const reportPathArg = args.find((arg) => arg.startsWith("--report="))?.slice("--report=".length) ?? "publish-check-report.json";
+const root = path.resolve(targets[0] ?? ".");
+if (!fs.statSync(root, { throwIfNoEntry: false })?.isDirectory()) usageError(`Target is not a directory: ${root}`);
 const reportPath = path.resolve(root, reportPathArg);
 // A report may replace this tool's prior report, never an existing payload file.
 let existingReport;
@@ -137,6 +155,8 @@ function git(args) {
   }
 }
 
+const skippedCaches = [];
+
 function listFiles() {
   const gitVisible = git(["ls-files", "--cached", "--others", "--exclude-standard", "-z"])
     .split("\0")
@@ -144,12 +164,14 @@ function listFiles() {
     .filter((rel) => exists(rel));
   if (gitVisible.length > 0) return [...new Set(gitVisible)];
 
+  // Without Git there are no ignore rules; local caches would otherwise bury real findings.
   const out = [];
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name === ".git" || entry.name === "node_modules") continue;
       const abs = path.join(dir, entry.name);
       const rel = path.relative(root, abs).replaceAll(path.sep, "/");
+      if (entry.isDirectory() ? /^(?:__pycache__|\.venv|venv|\.pytest_cache|\.mypy_cache|\.ruff_cache)$/.test(entry.name) : /\.py[co]$/.test(entry.name)) { skippedCaches.push(rel); continue; }
       if (entry.isDirectory()) walk(abs);
       else out.push(rel);
     }
@@ -162,6 +184,7 @@ const trackedFiles = git(["ls-files", "-z"]).split("\0").filter(Boolean);
 try { contentDigest = candidateDigest(root, { reportPath }); }
 catch (error) { if (args.some(a => a.startsWith("--candidate-review="))) add("WARNING", "Candidate review unavailable", error.message); }
 const files = listFiles();
+if (skippedCaches.length > 0) add("WARNING", "Local cache files excluded from scan", `${skippedCaches.length} item(s), e.g. ${skippedCaches.slice(0, 3).join(", ")}. They were not checked; keep them out of the delivery.`);
 const candidateReviewFile = args.find(a => a.startsWith("--candidate-review="))?.slice("--candidate-review=".length);
 candidateReview = loadCandidateReview(root, candidateReviewFile && path.resolve(root, candidateReviewFile), contentDigest);
 if (candidateReview.status === "invalid") add("WARNING", "Invalid candidate review record", `Content review reuse disabled: ${candidateReview.reason}`);
@@ -366,6 +389,14 @@ const secretPatterns = [
   ["Credential env assignment", /\b[A-Z0-9_]*(?:API_KEY|TOKEN|SECRET|PASSWORD|COOKIE|CREDENTIAL)[A-Z0-9_]*\s*=\s*["']?(?!$|<|your_|example|placeholder|changeme|todo|xxx|dummy|null)[^"'\s]+/g],
 ];
 
+// Source code that compiles a pattern or only reads an environment variable holds no literal credential.
+// Anything with a fallback value or other trailing expression stays flagged.
+function isCodeExpression(rel, content, index) {
+  if (!/\.(?:py|[cm]?js|ts)$/i.test(rel)) return false;
+  const line = content.slice(index).split("\n", 1)[0];
+  return /^[A-Z0-9_]+\s*=\s*(?:re\.compile\(|(?:(?:os\.getenv|os\.environ\.get)\(\s*["'][A-Z0-9_]+["']\s*\)|os\.environ\[\s*["'][A-Z0-9_]+["']\s*\]|process\.env\.[A-Z0-9_]+)\s*(?:;|$))/.test(line);
+}
+
 function shouldScanContent(rel) {
   return !rel.startsWith(".git/") && !rel.startsWith("node_modules/") && !/\.(png|jpg|jpeg|gif|webp|pdf|zip|tar|gz)$/i.test(rel);
 }
@@ -408,8 +439,8 @@ for (const rel of files) {
   }
 
   for (const [label, pattern] of secretPatterns) {
-    pattern.lastIndex = 0;
-    if (pattern.test(content)) add("FAIL", `Possible secret: ${label}`, rel);
+    const found = [...content.matchAll(pattern)].some((match) => !(label === "Credential env assignment" && isCodeExpression(rel, content, match.index)));
+    if (found) add("FAIL", `Possible secret: ${label}`, rel);
   }
 
   const localPathMatches = content.match(/(?:\/Users\/(?!\.\.\.)[A-Za-z0-9._-]+|\/home\/(?!\.\.\.)[A-Za-z0-9._-]+|\/Volumes\/(?!\.\.\.)[A-Za-z0-9._-]+|[A-Za-z]:\\Users\\(?!\.\.\.)[A-Za-z0-9._-]+)/g) || [];
@@ -468,7 +499,7 @@ if (gitIdentityRows.length > 0) {
 }
 
 for (const rel of trackedFiles) {
-  if (/(\.DS_Store|\.log$|^dist\/|^build\/|^tmp\/|^cache\/|^\.cache\/|^node_modules\/|session|history)/i.test(rel)) {
+  if (/(\.DS_Store|\.log$|^dist\/|^build\/|^tmp\/|^cache\/|^\.cache\/|^node_modules\/|__pycache__\/|\.py[co]$|session|history)/i.test(rel)) {
     add("WARNING", "Tracked generated or local-output file", rel);
   }
 }
@@ -555,7 +586,13 @@ for (const rel of scriptFiles) {
     add("FAIL", "Script does not parse", rel);
   }
 }
-const shellAndNodeScripts = files.filter((rel) => /^scripts\/.*\.(mjs|js|cjs|sh)$/.test(rel));
+// Only directly executed files need an interpreter line; modules and `node file` / `bash file` entry points do not.
+const gitModes = new Map(git(["ls-files", "-s", "-z"]).split("\0").filter(Boolean).map((row) => [row.slice(row.indexOf("\t") + 1), row.slice(0, 6)]));
+function isExecutable(rel) {
+  if (gitModes.has(rel)) return gitModes.get(rel) === "100755";
+  try { return process.platform !== "win32" && (fs.statSync(path.join(root, rel)).mode & 0o111) !== 0; } catch { return false; }
+}
+const shellAndNodeScripts = files.filter((rel) => /^scripts\/.*\.(mjs|js|cjs|sh)$/.test(rel) && isExecutable(rel));
 for (const rel of shellAndNodeScripts) {
   let head = "";
   try {
@@ -565,7 +602,7 @@ for (const rel of shellAndNodeScripts) {
   }
   if (!head.startsWith("#!")) {
     scriptsShebangOk = false;
-    add("WARNING", "Script missing shebang", rel);
+    add("WARNING", "Script missing shebang", `${rel} is marked executable.`);
   }
 }
 const evalsPresent =
@@ -705,6 +742,12 @@ const report = {
   results,
 };
 
+function groupByTitle(items) {
+  const groups = new Map();
+  for (const item of items) groups.set(item.title, [...(groups.get(item.title) ?? []), item]);
+  return groups;
+}
+
 if (!noReport) fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 
 if (jsonOnly) {
@@ -716,8 +759,16 @@ if (jsonOnly) {
   for (const level of ["FAIL", "WARNING"]) {
     const items = results.filter((r) => r.level === level);
     if (items.length === 0) continue;
-    console.log(`\n${level}`);
-    for (const item of items) console.log(`- ${item.title}: ${item.detail}`);
+    console.log(`\n${level} (${items.length})`);
+    for (const [title, group] of groupByTitle(items)) {
+      if (group.length === 1) { console.log(`- ${title}: ${group[0].detail}`); continue; }
+      // Failures and pending user decisions are listed in full; only repetitive advisories are shortened.
+      const full = level === "FAIL" || group.some((item) => item.reviewId);
+      const shown = full ? group : group.slice(0, 5);
+      console.log(`- ${title} (${group.length}):`);
+      for (const item of shown) console.log(`    ${item.detail.replace(/ Review the actual context; unchanged confirmed findings may be reused\.$/, "")}`);
+      if (shown.length < group.length) console.log(`    ... ${group.length - shown.length} more; run with --json for the full list.`);
+    }
   }
 
   if (status === "PASS") {

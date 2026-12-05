@@ -10,6 +10,10 @@ From the target repository:
 node /path/to/publisher/scripts/publish-check.mjs --json --visibility=public --report=publish-check-report.json
 ```
 
+The target directory may also be passed as the one positional argument; relative `--report` and `--candidate-review` paths resolve against it. Unknown options, a missing target or a second target stop with exit code 2 and no result.
+
+Scan scope and noise handling: without Git, `__pycache__`, virtual environments, tool caches and `.pyc`/`.pyo` files are skipped and reported once; Git-visible files are never skipped this way. A shebang is expected only on scripts marked executable. In source code, compiling a regular expression or reading an environment variable without a fallback is not treated as a literal credential. Text output groups findings by title and shortens repeated advisories; failures, pending user decisions and the JSON output stay complete.
+
 The default audience is ordinary Agent Skill users. For a developer-facing application, CLI or library whose actual installation uses commands, select the applicable audience:
 
 ```bash
