@@ -162,7 +162,7 @@ Standard, Hero and Practical Tool share the same ten-section order and informati
 
 Use the smallest amount of text that explains the facts completely. Avoid repeating benefits, component inventories and instructions across sections. Explain unfamiliar terms at first use. Keep essential conditions close to their relevant action. Prefer user-facing results to file names except where exact identifiers are needed for use or navigation.
 
-The six templates under templates/ are starting points. [readme-full-agent-evolution.md](readme-full-agent-evolution.md) is a historical content example, not a current order or scope standard.
+The six templates under templates/ are starting points. [readme-full-agent-evolution.md](../examples/legacy/readme-full-agent-evolution.md) is a historical content example, not a current order or scope standard.
 
 ## Natural writing for the audience
 

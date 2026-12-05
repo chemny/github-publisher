@@ -93,61 +93,15 @@ Use [pre-publish-flow.md](pre-publish-flow.md) for the short default. This is a 
 
 ## README
 
-- [ ] 每次发布前已提供当前待发布 README 的可点击链接并取得用户明确确认；中文优先，英文补充。
-- [ ] 本地链接采用绝对路径，远程链接对应本次候选版本；已核对文件与版本，不以裸路径或文件名代替入口。默认不贴全文、不自动打开文档视图，用户要求时再展示。
-- [ ] README 内容确认可与发布范围一次合并；同一次发布内容未变不重复询问，正文、关键链接或内嵌图片变化后更新链接并确认变化内容，未跨发布复用其他版本的确认。
+Details are owned by [authorization.md](authorization.md) (confirmation), [readme-style.md](readme-style.md) (framework and content), [install-section.md](install-section.md), [readme-visuals.md](readme-visuals.md), [readme-review.md](readme-review.md) and [readme-checks.md](readme-checks.md). Check against them rather than restating them here.
 
-- [ ] Both languages follow the default ten sections and order (or fold a labelled capability illustration into Overview as allowed by the standard) in [readme-style.md](readme-style.md), or an explicitly requested pass-through exception is documented without a compliance claim.
-- [ ] Overview makes the product, target users, problem and useful outcome understandable from the first screen.
-- [ ] Preview / 效果预览 is second for screenshots/cases; a labelled generated capability illustration may be embedded in Overview without that heading, with the other sections unchanged. Legacy 程序或页面截图 / Program or Page Screenshot labels are handled as migration exceptions, not alternative defaults.
-- [ ] Both languages embed representative actual screenshots/cases or an approved generated workflow/pain-point illustration; if neither route is possible, state the actual omission reason.
-- [ ] Screenshot was captured from the real running page/program, an approved real case/output was reused, or the fallback illustration was generated from verified workflow and pain points; label illustrations and never present them as execution evidence.
-- [ ] Screenshot was shown to the user before publishing, or the selected case/generated illustration was shown and approved when new or changed; unchanged applicable approval was reused within its scope.
-- [ ] Images use valid package paths, normally assets/, preserve proportions, show readable key information and avoid misleading crops.
-- [ ] Images are self-explanatory with useful alt text; no caption by default, at most one short line if needed. Source, sample, reproduction and rights facts are kept in the internal review, not paragraphs under the image.
-- [ ] Rights, privacy, approval and actual rendered appearance were reviewed separately from file checks.
-- [ ] Features uses a two-column user-facing capability/benefit table, ordered by importance, without implementation-oriented main columns.
-- [ ] Installation has Requirements / 配置要求 (short explanation and named-item table) and Quick Installation / 快速安装 (actual action and feedback); ordinary users see the Agent and minimum core runtime, not internal dependency files/versions or platform test matrices. Necessary current limitations remain visible.
-- [ ] Agent-facing installation gives one copy-ready request with the public repository URL; stale default clone/copy, directory-selection, dependency-command and restart instructions were rewritten.
-- [ ] Other product types use their actual supported installation method and success feedback; no Agent-only flow is forced onto a CLI/library or application.
-- [ ] The installation request asks the Agent to check and fill core environment gaps before installation, verify discovery/loading or readiness, and prepare optional features on demand; feedback distinguishes actual verification from unresolved conditions.
-- [ ] Quick Start uses a short natural request/action for a representative core task; no compulsory generic post-prompt explanation; the five first-use questions are verified internally, not five mandatory public fields.
-- [ ] Prompts/examples use the README language, are copy-ready, and do not require undisclosed services or missing samples.
-- [ ] Usage Examples gives familiar scenario titles and short ordinary requests, adding only useful conditions/results; no repeated task cards or forced internal IDs/paths.
-- [ ] How It Works gives the complete included sub-Skill/component inventory, responsibilities, entry point and supported collaboration/direct-use routes.
-- [ ] Included components, optional plugins and external dependencies are distinguished; diagrams explain a real process when useful.
-- [ ] Repository Structure matches actual principal files, sorts by functional importance with core content first and README/license last, explains installed versus checkout contents and links detailed documentation.
-- [ ] 许可章节只陈述用户明确确认的内容；未默认采用 MIT 或其他协议，未擅自恢复、搬移或替换用户要求删除的声明。未确认时不发布。
-- [ ] About Me is last and uses an approved identity suited to the publication; when contact is intended, its public route is approved or recorded unresolved. Personal facts are not hard-coded in generic templates and missing facts were not invented.
-- [ ] New or changed identity/attribution findings follow review-decisions.md; unchanged scoped approvals are reused.
-- [ ] No update history, upgrade/migration/fix records, release procedures, developer logs or authoring conversation appear anywhere in the README body.
-- [ ] Current dependency versions, genuine conditions/limitations and product publishing capabilities were retained where relevant; keywords alone were not used to delete legitimate content.
-- [ ] Terms are understandable to the intended audience, repetition is minimized and essential conditions remain next to the action they affect.
-- [ ] The current diff was reviewed for README impact; changed current product facts were reflected in both languages.
-- [ ] A genuine no-impact reason was recorded before using --readme-no-impact; that flag does not waive structure or visual acceptance.
-- [ ] Release surface is English README.md plus complete Chinese README.zh.md, with language-name-only reciprocal links near the top; any explicitly authorized legacy preservation is reported.
-- [ ] Both languages align in facts, conditions, inventory and examples; technical identifiers do not count as accidental bilingual prose.
-- [ ] Automated findings and semantic review are reported separately; older checker/template coverage gaps are manually reviewed and disclosed.
-- [ ] Before/after reader evaluation uses previously agreed dimensions and a 10-point rubric, retained case outputs and the same evidence criteria; no predicted result is reported as an achieved score.
-
-## Static README checks
-
-- [ ] Both languages pass the static framework, section/table, link, placeholder and preview checks in [readme-checks.md](readme-checks.md); audience selection matches the actual product.
-- [ ] Automated status and engineering grade are separate; FAIL means blocked, and a static pass still requires manual semantic/visual/fact review.
-- [ ] The complete document/visual/review-decision regression suite ran; actual-repository smoke failures remain visible.
-
-## README preparation and semantic evidence
-
-- [ ] A local [review record](../templates/readme-review-record.md) follows [readme-review.md](readme-review.md), while [readme-style.md](readme-style.md) remains the sole framework authority.
-- [ ] A product brief records audience, core problem/outcomes, main versus supporting tasks with evidence, representative first use and priority-ordered scenarios.
-- [ ] Three independent manual product-fit gates pass with draft evidence: representative first use, main-scenario coverage/priority, four-section consistency. Failed/unresolved gates prevent semantic acceptance regardless of formatting scores.
-- [ ] Material claims have current source/file-line evidence, method, status and section placement; required dependency manifests were inspected internally.
-- [ ] Consequential gaps were resolved or recorded as release blockers; approved scoped decisions were reused. Missing author/visual facts were not invented or replaced with public filler.
-- [ ] The ten reader questions have draft evidence; full component duties and the real tree were verified.
-- [ ] First-use input availability, action, delivery, usefulness and next step were walked through from text; external conditions and unverified behavior are recorded.
-- [ ] Naturalness, captions, requirements tables, jargon, prompt burden and repeated explanations were reviewed for the intended audience.
-- [ ] Comparisons preserve the frozen rubric, common inputs and before/after evidence for every item; unlike historical scores are not compared.
-- [ ] Automated document checks, manual review, separately authorized product tests and actual reader studies are reported separately, with skipped/not tested states explicit.
+- [ ] 已提供本次 README 的可点击链接（中文优先）并取得用户明确确认；同一次发布内容未变不重复询问。
+- [ ] Both languages meet the framework, section duties and content boundaries in readme-style.md, or an explicitly requested pass-through exception is reported without a compliance claim.
+- [ ] Installation matches the actual audience and distribution route per install-section.md.
+- [ ] Preview / 效果预览 or a labelled illustration (or concrete omission reason) meets readme-visuals.md. Screenshot was shown to the user before publishing when new or changed; unchanged approval was reused within its scope.
+- [ ] The diff was reviewed for README impact; a no-impact reason was recorded before using --readme-no-impact.
+- [ ] Static checks pass for both languages; automated status, manual review and product tests are reported separately with skipped or untested states explicit.
+- [ ] The semantic review and three product-fit gates in readme-review.md pass, with evidence in a local [review record](../templates/readme-review-record.md) kept out of public prose.
 
 ## Portability
 
@@ -178,16 +132,10 @@ Use [pre-publish-flow.md](pre-publish-flow.md) for the short default. This is a 
 ## Final publish confirmation
 
 - [ ] All content, including README files, has been generated and checked.
-- [ ] 当前 README 可打开的审阅链接已提供并得到用户明确确认；未完成时停留在本地准备阶段，未执行远程发布。
-- [ ] Final pre-publish summary was shown to the user.
-- [ ] Summary included target repository, remote URL, branch, visibility, file list, README status, security result, third-party/copyright review result, identity/attribution metadata review result, completeness result, dependency result, compatibility result, GitHub metadata, warnings, and remaining risks.
-- [ ] 拟公开的全部许可／协议内容与位置已明确确认；未采用默认许可，未沿用用户已撤回的许可决定或旧候选。
-- [ ] Summary included the README change-impact result: updated / no-impact with reason / blocked until README is updated.
-- [ ] Summary included the preview paths and approval scope, or the exact omission reason for both languages. Missing image plus missing reason blocks release.
-- [ ] Explicit publish authorization exists for every remote action under [authorization.md](authorization.md); local commits were prepared only as authorized. The user saw repository URL, branch, visibility, exact commits/change summaries, candidate digest and action list before confirming.
-- [ ] If the current request used edit-only wording, the user was asked before publishing.
-- [ ] Explicit edit-plus-publish wording authorized preparation; concrete push scope was subsequently confirmed. Unchanged scoped confirmation may be reused; changed scope requires renewed confirmation. Push alone does not authorize a tag or Release.
+- [ ] Final pre-publish summary was shown with the items in [pre-publish-flow.md](pre-publish-flow.md) step 3, plus README impact result, preview approval or omission reason, warnings and remaining risks.
+- [ ] Explicit publish authorization exists for every remote action under [authorization.md](authorization.md), including README, license and attribution content; edit-only or edit-plus-publish wording was not treated as push confirmation.
 - [ ] Publishing was paused if checks failed, sensitive data was found, cleanup was destructive or ambiguous, compatibility was partial/unsupported, remote/branch/visibility was ambiguous, or the action was destructive.
+- [ ] CI results for the pushed commit were handled as required by pre-publish-flow step 4.
 
 ## Native task and installation acceptance
 

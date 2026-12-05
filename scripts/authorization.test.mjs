@@ -49,16 +49,19 @@ test('active workflow documents do not retain unconditional no-second-confirmati
 });
 
 test('release instructions deliver clickable README access while preserving explicit approval', () => {
-  for (const rel of ['SKILL.md', 'references/pre-publish-flow.md', 'references/authorization.md', 'references/publish-checklist.md']) {
-    const body = fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
-    assert.match(body, /README[^\n]*可点击链接|可点击链接[^\n]*README/, rel);
-    assert.match(body, /中文/, rel);
-    assert.match(body, /明确确认/, rel);
-    assert.match(body, /同一次发布[\s\S]*?不重复询问/, rel);
-    assert.doesNotMatch(body, /必须实际展示[^\n]*README 正文|只列文件路径[／/]链接[^\n]*不能替代展示/, rel);
-  }
-  const contract = fs.readFileSync(new URL('../references/authorization.md', import.meta.url), 'utf8');
+  const read = rel => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+  // The contract owns the full rule; entry documents state the bottom line and link to it.
+  const contract = read('references/authorization.md');
+  assert.match(contract, /可点击链接/);
+  assert.match(contract, /同一次发布[\s\S]*?不重复询问/);
   assert.match(contract, /未提供可打开的 README 链接或未明确确认时[\s\S]*?停止在本地准备阶段/);
+  for (const rel of ['SKILL.md', 'references/pre-publish-flow.md', 'references/publish-checklist.md']) {
+    const body = read(rel);
+    assert.match(body, /authorization\.md/, rel);
+    assert.match(body, /README[^\n]*可点击链接|可点击链接[^\n]*README/, rel);
+    assert.match(body, /明确确认/, rel);
+    assert.doesNotMatch(body, /必须实际展示[^\n]*README 正文/, rel);
+  }
 });
 
 test('publication is not reported complete before CI for the pushed commit is known', () => {

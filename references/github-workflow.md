@@ -66,4 +66,4 @@ If the push triggered CI, wait for the runs of the pushed SHA (`gh run watch <ru
 
 Return the GitHub URL to the user.
 
-发布前按 `authorization.md` 提供本次 README 的可点击链接（中文优先，英文补充）并取得明确确认；默认不贴全文，用户要求时再打开或展示，可与发布范围合并确认，同一次发布内容未变不重复询问。
+README 审阅链接与确认按 [authorization.md](authorization.md)。
