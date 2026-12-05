@@ -198,7 +198,7 @@ Use [publish-checklist.md](publish-checklist.md) for release checks and [readme-
 
 ## Visual capture workflow
 
-Program or Page Screenshot is a legacy label for actual UI evidence; the current section is Preview / 效果预览.
+Actual UI evidence belongs in Preview / 效果预览.
 
 - for a web page, open the page in a browser and capture its actual running interface;
 - for a desktop/app program, launch the real program and capture its actual UI;

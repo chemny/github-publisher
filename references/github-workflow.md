@@ -59,7 +59,10 @@ git status --short
 git remote -v
 git log --oneline -1
 gh repo view <owner>/<repo> --json url,visibility,defaultBranchRef,description
+gh run list --repo <owner>/<repo> --commit <pushed-sha>
 ```
+
+If the push triggered CI, wait for the runs of the pushed SHA (`gh run watch <run-id> --exit-status`) and report completion only when they pass; see step 4 of `pre-publish-flow.md`.
 
 Return the GitHub URL to the user.
 

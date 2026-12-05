@@ -155,7 +155,7 @@ if (exists("references/publish-checklist.md")) {
   const checklist = read("references/publish-checklist.md");
   const requiredItems = [
     "Final publish confirmation",
-    "程序或页面截图",
+    "Preview / 效果预览",
     "Screenshot was shown to the user before publishing",
     "node scripts/smoke-test.mjs",
     "node scripts/publish-check.mjs",
@@ -175,7 +175,7 @@ if (exists("references/publish-checklist.md")) {
 if (exists("references/readme-style.md")) {
   const style = read("references/readme-style.md");
   const requiredItems = [
-    "Program or Page Screenshot",
+    "## Visual capture workflow",
     "for a web page, open the page in a browser",
     "for a desktop/app program, launch the real program",
     "show the screenshot to the user",

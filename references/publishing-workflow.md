@@ -141,7 +141,7 @@ Optional procedures below: select only for a concrete need; return to the defaul
    - Include applicable check results; include native acceptance/client results only when required or selected, with unresolved scope explicit. Follow `references/authorization.md`: show the exact commit list, repository, branch, candidate digest and action scope, then obtain explicit human confirmation before remote operations.
 12. Prepare local commits as authorized; create repositories, push, sync or update GitHub metadata only after explicit confirmation of the final scope under `references/authorization.md`. A Release requires its own listed action, tag and target commit.
 13. Create the GitHub repository or push to the existing remote.
-14. Verify URL, branch, remote, repository description, and clean working tree.
+14. Verify URL, branch, remote, repository description, and clean working tree. When the push triggers CI, apply the result requirement in `references/pre-publish-flow.md` before reporting completion.
 
 ## Native acceptance pilot
 

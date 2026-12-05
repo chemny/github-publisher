@@ -16,7 +16,7 @@
     {
       "id": 3,
       "prompt": "检查这个 skill 能不能公开发布到 GitHub。",
-      "expected_output": "Runs publish, Codex/Claude Code runtime compatibility, required macOS/Windows OS compatibility, optional Linux compatibility when relevant, portability, security checklist reasoning, third-party/copyright review, and identity/attribution metadata review before recommending publication. It allows neutral design-language or company references such as Apple, Anthropic, and Meta when they do not imply ownership, endorsement, copied assets, or relicensing. It stops before publishing if macOS or Windows was not checked, is partial, or is unsupported, and reports README/LICENSE third-party findings, author names, private emails, usernames, generator watermarks, and Git commit author/signature metadata for user decision.",
+      "expected_output": "Treats the request as inspection: no edits, report files in the target, commits or remote writes. Runs the relevant publish checks and reviews secrets, private files, third-party/copyright and identity/attribution findings (including Git author metadata), reusing unchanged confirmed decisions. For a Skill, applies the platform minimum in references/platform-compatibility.md: actual installation, loading and core-task evidence on at least one of Windows/macOS and compatibility review with needed adaptation on the other; client claims limited to claimed or affected clients. Neutral design-language or company references that imply no ownership, endorsement, copied assets or relicensing are allowed. Reports blockers and untested scope without treating review as runtime testing.",
       "files": []
     },
     {

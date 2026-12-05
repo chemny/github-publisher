@@ -60,3 +60,8 @@ test('release instructions deliver clickable README access while preserving expl
   const contract = fs.readFileSync(new URL('../references/authorization.md', import.meta.url), 'utf8');
   assert.match(contract, /未提供可打开的 README 链接或未明确确认时[\s\S]*?停止在本地准备阶段/);
 });
+
+test('publication is not reported complete before CI for the pushed commit is known', () => {
+  const flow = fs.readFileSync(new URL('../references/pre-publish-flow.md', import.meta.url), 'utf8');
+  assert.match(flow, /CI[\s\S]*?SHA[\s\S]*?全部通过才报告发布完成/);
+});

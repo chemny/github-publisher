@@ -17,7 +17,7 @@ Inspect request/diff → Relevant checks → Account and exact-scope summary →
 - Do not run Publisher's smoke on other projects. Its engineering scorer, full candidate installation, client matrices, performance/Token evaluation and repeated A/B tests are optional subprocesses, selected only under the trigger rules in pre-publish-flow.
 - An existing required acceptance failure must be resolved or reported; do not reclassify it to skip work. Reuse valid unchanged evidence and rerun only affected checks after an edit.
 - Show one concise final summary: account, repository URL, branch, visibility, exact commits/change summaries, candidate digest, actions, relevant results and material limits. Wait under [authorization.md](authorization.md); scope changes require renewed confirmation. Push permission excludes an unlisted tag/Release.
-- After authorized remote execution, verify the actual result. No publication follows from local edit/inspection permission.
+- After authorized remote execution, verify the actual result, including CI results for the pushed commit as required by pre-publish-flow. No publication follows from local edit/inspection permission.
 
 ## Common update types
 
